@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live Scans to Phosphenes, Realtime Layer Only</title>
+<meta name="claude:search" content="Five replays of live 3D phone scans in which the 3D view shows only the realtime layer, the newest camera frame drawn as coloured dots with no scan built up. Pick a replay, turn the view, play and scrub through time, with the camera feed, phosphene views and walking line beside it. Light or dark page with four picture cards.">
+<meta name="description" content="Five replays of live 3D phone scans used to make navigation cues for phosphene vision.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+#frame { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>From live 3D scans to real-time navigation cues in phosphene vision</h1>
+    <p class="authors">Eleftherios Papadopoulos, Yağmur Güçlütürk, Richard van Wezel, Eduardo Fernandez, Leili Soo</p>
+  </header>
+
+  <section class="cards" aria-label="Replays">
+    <a class="card" href="room.html">
+      <img src="img/room.jpg" alt="The room scan seen from above">
+      <div class="body">
+        <span class="num">1 &middot; Real scene scanning</span>
+        <h2>How fast a room is scanned</h2>
+      </div>
+    </a>
+    <a class="card" href="navigation.html">
+      <img src="img/navigation.jpg" alt="The scan with the green walking line ahead of the phone">
+      <div class="body">
+        <span class="num">2 &middot; Real-time navigation</span>
+        <h2>The walking line during the scan</h2>
+      </div>
+    </a>
+    <a class="card" href="moving.html">
+      <img src="img/moving.jpg" alt="The scan at the moment the chair is pushed">
+      <div class="body">
+        <span class="num">3 &middot; Moving objects</span>
+        <h2>Pushing a chair while scanning</h2>
+      </div>
+    </a>
+    <a class="card" href="citylab.html">
+      <img src="img/citylab.jpg" alt="The Citylab walk with the green walking line ahead of the phone">
+      <div class="body">
+        <span class="num">4 &middot; Other phone</span>
+        <h2>The walking line on the Citylab walk</h2>
+      </div>
+    </a>
+    <a class="card" href="femto.html">
+      <img src="img/femto.jpg" alt="A Femto Bolt walk with the walking line ahead of the camera">
+      <div class="body">
+        <span class="num">5 &middot; Depth camera</span>
+        <h2>A Femto Bolt walk with the server's own walking line</h2>
+      </div>
+    </a>
+  </section>
+
+</div>
+<iframe id="frame" title="Replay" hidden></iframe>
+<script>
+// one page for the artifact: each replay opens in a frame over the overview, chosen by the address's #name
+const PAGES = ["room", "navigation", "moving", "citylab", "femto"], frame = document.getElementById("frame");
+function route() {
+  const name = location.hash.slice(1), on = PAGES.includes(name);
+  if (on && frame.dataset.page !== name) { frame.src = name + ".html"; frame.dataset.page = name; }
+  if (!on) { frame.removeAttribute("src"); frame.dataset.page = ""; }
+  frame.hidden = !on;
+  document.querySelector(".wrap").hidden = on;
+}
+const go = href => { const name = (href || "").replace(".html", "").replace("./", ""); location.hash = PAGES.includes(name) ? name : ""; route(); };
+document.addEventListener("click", e => { const a = e.target.closest("a.card"); if (a) { e.preventDefault(); go(a.getAttribute("href")); } });
+addEventListener("message", e => { if (e.source === frame.contentWindow && e.data && typeof e.data.go === "string") go(e.data.go); });
+addEventListener("hashchange", route);
+route();
+</script>
+</body>
+</html>
